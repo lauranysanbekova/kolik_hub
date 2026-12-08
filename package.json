@@ -1,0 +1,26 @@
+{
+  "name": "kolikhub",
+  "version": "2.0.0",
+  "description": "KölikHub — интерактивная энциклопедия Toyota Camry 70 и магазин запчастей (РК-2: backend + БД)",
+  "main": "server/index.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/index.js",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/index.js",
+    "migrate": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning db/migrate.js",
+    "migrate:fresh": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning db/migrate.js --fresh",
+    "seed": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning db/seed.js",
+    "setup": "npm run migrate && npm run seed",
+    "build:seed": "node scripts/build-seed.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
