@@ -3,3 +3,5 @@ node_modules/
 db/*.db
 db/*.db-wal
 db/*.db-shm
+node_modules/
+db/kolikhub.db
